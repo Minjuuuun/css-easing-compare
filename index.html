@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Easing Compare — cubic-bezier side by side</title>
+<meta name="description" content="Play two CSS cubic-bezier timing curves at the same time, drag or use arrow keys to edit control points, and copy the CSS. No build, no tracking.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>CSS Easing Compare</h1>
+  <p class="sub">Two curves, same duration, one click. Runs locally in your browser.</p>
+
+  <div class="bar">
+    <button id="play" type="button">▶ Play both</button>
+    <label>Duration <input id="dur" type="number" min="0.2" max="5" step="0.1" value="1.2"> s</label>
+    <label><input id="loop" type="checkbox" checked> Loop</label>
+  </div>
+
+  <div class="tracks" aria-hidden="true">
+    <div class="track"><span class="ball a" id="ballA"></span></div>
+    <div class="track"><span class="ball b" id="ballB"></span></div>
+  </div>
+  <p id="stats" class="stats" role="status" aria-live="polite"></p>
+
+  <div class="panels">
+    <section class="panel" data-k="a">
+      <h2><span class="dot a"></span>Curve A</h2>
+      <svg viewBox="-0.25 -0.25 1.5 1.5" class="plot" id="plotA" tabindex="-1" aria-label="Curve A editor"></svg>
+      <label>Preset <select class="preset" data-k="a"></select></label>
+      <input class="css" data-k="a" aria-label="Curve A CSS" spellcheck="false">
+      <button class="copy" data-k="a" type="button">Copy CSS</button>
+    </section>
+    <section class="panel" data-k="b">
+      <h2><span class="dot b"></span>Curve B</h2>
+      <svg viewBox="-0.25 -0.25 1.5 1.5" class="plot" id="plotB" tabindex="-1" aria-label="Curve B editor"></svg>
+      <label>Preset <select class="preset" data-k="b"></select></label>
+      <input class="css" data-k="b" aria-label="Curve B CSS" spellcheck="false">
+      <button class="copy" data-k="b" type="button">Copy CSS</button>
+    </section>
+  </div>
+  <p class="note">Drag a handle, or focus it (Tab) and use arrow keys (Shift = bigger step). x is limited to 0–1, y to −2…3.</p>
+
+  <aside class="slot" data-slot="carbon" aria-label="Advertisement slot">
+    <!-- Carbon Ads placeholder: paste the approved Carbon script here after site review (min. 10,000 pageviews/30d). -->
+    <span>Ad space (Carbon Ads) — reserved 330×100</span>
+  </aside>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
